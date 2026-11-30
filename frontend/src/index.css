@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface font-sans text-ink antialiased; font-size: 17px; }
+  :focus-visible { outline: 3px solid #96401a; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: #fff; font-size: 12px; }
+  .certificate { box-shadow: none; max-width: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table, h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.phone-only { display: none; }
+.briefing { --accent: #e96424; --ink: #212622; --muted: #58615b; --line: #dbe0db; background: #f4f5f3; color: var(--ink); font: 400 16px/1.45 "Public Sans", sans-serif; font-variant-numeric: tabular-nums; }
+.briefing header { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+.briefing header button { color: var(--muted); min-height: 44px; min-width: 44px; }
+.briefing header button[aria-pressed=true] { color: var(--ink); background: #f5e6dd; }
+.briefing header [role=group] { border-color: var(--line); }
+.briefing h1 { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 730; color: var(--ink); letter-spacing: -.045em; }
+.briefing h2 { color: var(--ink); font-weight: 680; }
+.briefing h2.text-white { color: white; }
+.briefing .text-coastal, .briefing .text-teal { color: #60331e; }
+.briefing .bg-coastal { background-color: #60331e; }
+.briefing header.bg-coastal { background-color:white; }
+.briefing :is(input,select,textarea) { font-size:16px; }
+.briefing :is(button,summary) { min-height:44px; }
+.briefing summary { cursor:pointer; padding-block:10px; font-weight:600; }
+.brief-card,.brief-filters,.finance-table { background:#fff; border:1px solid var(--line); border-radius:12px; }
+.brief-card,.brief-filters { padding:14px 16px; margin-bottom:12px; }
+.brief-heading,.attention-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.brief-heading h2,.brief-card h2 { font-size:1.08rem; letter-spacing:-.025em; }
+.brief-heading :is(a,button),.brief-card button { display:inline-flex; align-items:center; min-height:44px; color:#924019; font-weight:650; font-size:14px; }
+.brief-card button + button { margin-left:16px; }
+.attention-row { display:block; border-top:1px solid var(--line); padding-top:10px; margin-top:6px; }
+.muted,.attention-row p,.facility-meta { font-size:14px; color:var(--muted); }
+.briefing input[type=search],.brief-filters select { display:block; width:100%; min-height:44px; border:1px solid #aeb7b0; border-radius:8px; padding:8px 12px; background:white; margin-block:6px 12px; }
+.brief-filters { padding-block:0; }
+.finance-table { width:100%; text-align:left; }
+.finance-table :is(th,td) { padding:10px; border-bottom:1px solid var(--line); }
+.report-sheet { margin:auto auto 0; width:min(100%,32rem); max-height:85dvh; padding:0; border-radius:18px 18px 0 0; color:var(--ink); }
+.report-sheet > div { padding:12px 20px max(20px,env(safe-area-inset-bottom)); }
+.report-sheet nav a { display:block; padding:12px 0; min-height:44px; border-top:1px solid var(--line); }
+.report-sheet::backdrop { background:#16201870; }
+@media (max-width:760px) {
+  .desktop-only { display:none !important; }
+  .phone-only { display:block; }
+  .briefing main { padding:18px 12px; }
+  .briefing { padding-bottom:calc(62px + env(safe-area-inset-bottom)); }
+  .briefing h1 { line-height:1.1; }
+  .briefing h1 + div:empty { display:none; }
+  .briefing section > .mb-6:first-child { margin-bottom:10px; }
+  .brief-numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:10px; background:white; }
+  .brief-numbers > div { border:0; background:transparent; padding:10px 8px; }
+  .brief-numbers > div + div { border-left:1px solid var(--line); border-radius:0; }
+  .brief-numbers p:first-child { font-size:12px; min-height:34px; }
+  .brief-numbers p:nth-child(2) { color:var(--ink); font-size:clamp(1.55rem,6vw,2rem); }
+  .brief-numbers p:nth-child(3) { font-size:12px; }
+  .brief-heading { flex-wrap:wrap; }
+  .phone-tabs { display:grid; grid-template-columns:repeat(3,1fr); position:fixed; z-index:20; inset:auto 0 0; background:white; border-top:1px solid var(--line); padding:0 8px env(safe-area-inset-bottom); }
+  .phone-tabs > * { display:grid; place-items:center; min-height:54px; border-top:3px solid transparent; font-weight:650; }
+  .phone-tabs .active { border-color:var(--accent); color:#913c15; }
+}
+.chart-row { position:relative; border-bottom:1px solid var(--line); }
+.chart-row meter { display:block; width:100%; accent-color:var(--accent); }
+.chart-row > span { font-weight:650; }
+@media (hover:hover) {
+  .chart-row:hover:not([open]) > span { display:block; }
+}
+
+/* Shared county identity and public service screens */
+.county-header { background: white; color: #202622; border-bottom: 1px solid #d8dcd6; }
+.county-wordmark { display:grid; gap:2px; line-height:1.1; }
+.county-wordmark strong { font-size:1rem; letter-spacing:-.03em; }
+.county-wordmark small { color:#535e58; font-size:.78rem; }
+.public-app { padding-bottom:env(safe-area-inset-bottom); }
+.public-app main { padding-block:clamp(1.75rem,5vw,4.25rem); }
+.public-app :is(h1,h2,h3,legend) { text-wrap:balance; letter-spacing:-.035em; line-height:1.17; }
+.public-app h1 { color:#202622; }
+.public-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; max-width:100%; border-width:1px; }
+.public-app :is(input,select,textarea):focus-visible { outline:2px solid #96401a; outline-offset:2px; }
+.service-home {
+  margin: 0 auto;
+  max-width: 58rem;
+  padding: clamp(2rem, 5vw, 4rem) 0;
+}
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+.public-app .home-intro h1 {
+  white-space: nowrap;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -.065em;
+  line-height: 1.01;
+}
+.home-intro p {
+  color: #535e58;
+  font-size: clamp(.75rem, 3.65vw, 1rem);
+  line-height: 1.55;
+}
+.home-intro p span { display: block; }
+.service-links {
+  overflow: hidden;
+  border: 1px solid #d7dad4;
+  border-top: 3px solid #e96424;
+  border-radius: 3px 3px 12px 12px;
+  background: white;
+}
+.service-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.service-link + .service-link { border-top: 1px solid #dedfd9; }
+.service-link strong { display: block; font-size: clamp(1.18rem, 2.3vw, 1.55rem); font-weight: 630; letter-spacing: -.03em; line-height: 1.22; }
+.service-link small { display: block; margin-top: .3rem; color: #535e58; font-size: .93rem; }
+.service-arrow { color: #95401c; font-size: 1.6rem; line-height: 1; }
+.service-link:hover, .service-link:focus-visible { background: #fff7f1; }
+.service-link:focus-visible { outline-offset: -3px; }
+.header-language-select { display: none; }
+.admin-sign-in { min-height:44px; padding:8px 14px; border-radius:9px; background:#e96424; color:#20170e; font-size:.9rem; line-height:1.2; font-weight:700; }
+.admin-sign-in:hover { background:#f4783d; }
+@media (max-width:580px) {
+  .header-language-select { display:block; min-height:44px; border:0; background:transparent; color:#414c45; font-weight:600; }
+  .header-language-select + [role=group] { display:none; }
+  .county-header .admin-sign-in { max-width:8rem; padding-inline:10px; }
+  .county-header:has(.admin-sign-in) .county-wordmark { min-width:0; }
+}
+.entry-panel,.patient-panel,.step-progress { background:white; border:1px solid #d8dcd6; border-radius:18px; padding:clamp(18px,4vw,36px); }
+.entry-panel,.step-progress { border-top:4px solid #e96424; }
+.entry-panel h1,.inspection-workspace h1 { font-size:clamp(1.9rem,4vw,2.8rem); }
+.entry-fields { border-top:1px solid #d8dcd6; padding-top:1.35rem; }
+.action-button { font-weight:650; }
+.survey-question { min-width:0; }
+.survey-workspace legend { padding-top:4px; }
+.survey-workspace .border-2,.patient-panel .border-2,.inspection-workspace .border-2 { border-width:1px; }
+.patient-panel h1 { font-size:clamp(1.55rem,4vw,2.3rem); }
+.patient-ratings button { border-width:1px; }
+.patient-ratings button[aria-checked=true] { background:#fff1e8; border-color:#94431e; }
+.inspection-workspace > nav { background:white; border:1px solid #d8dcd6; border-radius:12px; padding:4px; }
+.inspection-workspace > nav a { font-size:.94rem; }
+@media (max-width:760px) {
+  .service-home { padding-block:1rem; }
+  .home-intro { grid-template-columns:1fr; gap:1rem; padding-bottom:1.65rem; }
+  .service-link { min-height:96px; }
+  .patient-ratings { gap:4px; }
+  .patient-ratings button { min-width:0; }
+  .public-app :is(fieldset,select) { min-width:0; }
+  .public-app main { padding-inline:16px; }
+}
+@media (max-width:360px) {
+  .patient-panel { padding-inline:10px; }
+  .county-header > div { gap:6px; padding-inline:10px; }
+  .county-header a { gap:6px; }
+}
+
+.staff-survey,
+.staff-survey :is(input, textarea, select),
+.staff-survey .text-right { text-align: center; }
+.staff-survey legend { width: 100%; }
+.staff-survey .step-progress > .flex { justify-content: center; gap: .75rem; }
+.staff-survey label:has(> input:is([type=radio], [type=checkbox])) {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  column-gap: .4rem;
+}
+.staff-survey .facility-picker summary {
+  position: relative;
+  list-style: none;
+  padding-inline: 2rem;
+}
+.staff-survey .facility-picker summary::-webkit-details-marker { display: none; }
+.staff-survey .facility-picker summary::after {
+  content: '';
+  position: absolute;
+  right: .85rem;
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+.staff-survey .facility-picker[open] summary::after { transform: rotate(225deg); }

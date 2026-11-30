@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mombasa County ICT Department logo placeholder">
+  <title>Placeholder – replace with the official Mombasa County ICT Department logo</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0284C7"/>
+  <rect x="20" y="20" width="24" height="24" rx="4" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+    <path d="M26 20 V12 M38 20 V12 M26 44 V52 M38 44 V52 M20 26 H12 M20 38 H12 M44 26 H52 M44 38 H52"/>
+  </g>
+  <circle cx="32" cy="32" r="5" fill="#D97706"/>
+</svg>

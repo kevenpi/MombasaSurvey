@@ -1,0 +1,6 @@
+# Keep Linux scripts/configs with LF endings even when cloned on Windows
+# (CRLF breaks backup.sh and the Caddyfile inside Linux containers).
+* text=auto
+*.sh text eol=lf
+deploy/Caddyfile text eol=lf
+*.conf text eol=lf

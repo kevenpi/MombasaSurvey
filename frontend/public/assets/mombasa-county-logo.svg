@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" role="img" aria-label="Mombasa County Department of Health logo placeholder">
+  <title>Placeholder – replace with the official Mombasa County coat of arms</title>
+  <path d="M32 2 L60 10 V34 C60 52 47 64 32 70 C17 64 4 52 4 34 V10 Z" fill="#005A8B"/>
+  <path d="M32 7 L55 13.5 V34 C55 49 44.5 59 32 64.5 C19.5 59 9 49 9 34 V13.5 Z" fill="none" stroke="#D97706" stroke-width="2"/>
+  <rect x="27" y="16" width="10" height="26" rx="1.5" fill="#FFFFFF"/>
+  <rect x="19" y="24" width="26" height="10" rx="1.5" fill="#FFFFFF"/>
+  <path d="M11 47 q5 -4 10.5 0 t10.5 0 t10.5 0 t10.5 0" fill="none" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M14 54 q4.5 -3.5 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#008B8B" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

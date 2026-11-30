@@ -1,0 +1,148 @@
+{
+  "_comment": "Single source of truth for survey option keys and bilingual labels. Used by the backend for validation and by the frontend for rendering. Swahili should be reviewed by a county language officer before launch.",
+  "facilityLevels": [
+    { "key": "L2", "en": "Level 2 – Dispensary", "sw": "Ngazi ya 2 – Zahanati" },
+    { "key": "L3", "en": "Level 3 – Health Centre", "sw": "Ngazi ya 3 – Kituo cha Afya" },
+    { "key": "L4", "en": "Level 4 – Sub-County Hospital", "sw": "Ngazi ya 4 – Hospitali ya Kaunti Ndogo" },
+    { "key": "L5", "en": "Level 5 – County Referral Hospital", "sw": "Ngazi ya 5 – Hospitali ya Rufaa ya Kaunti" }
+  ],
+  "cadres": [
+    { "key": "doctor", "group": "clinical", "en": "Doctor", "sw": "Daktari" },
+    { "key": "clinical_officer", "group": "clinical", "en": "Clinical Officer", "sw": "Afisa wa Kliniki" },
+    { "key": "nurse", "group": "clinical", "en": "Nurse", "sw": "Muuguzi" },
+    { "key": "lab_pharm_rad", "group": "clinical", "en": "Lab / Pharmacy / Radiology", "sw": "Maabara / Famasia / Radiolojia" },
+    { "key": "records_admin", "group": "support", "en": "Records / Admin", "sw": "Kumbukumbu / Utawala" },
+    { "key": "support_cleaner", "group": "support", "en": "Support – Cleaner", "sw": "Msaidizi – Msafishaji" },
+    { "key": "support_security", "group": "support", "en": "Support – Security", "sw": "Msaidizi – Mlinzi" },
+    { "key": "support_driver", "group": "support", "en": "Support – Driver", "sw": "Msaidizi – Dereva" },
+    { "key": "support_cook", "group": "support", "en": "Support – Cook", "sw": "Msaidizi – Mpishi" },
+    { "key": "support_casual", "group": "support", "en": "Support – Casual", "sw": "Msaidizi – Kibarua" }
+  ],
+  "tenure": [
+    { "key": "lt1", "en": "Less than 1 year", "sw": "Chini ya mwaka 1" },
+    { "key": "1to3", "en": "1–3 years", "sw": "Miaka 1–3" },
+    { "key": "4to10", "en": "4–10 years", "sw": "Miaka 4–10" },
+    { "key": "gt10", "en": "More than 10 years", "sw": "Zaidi ya miaka 10" }
+  ],
+  "bottlenecks": [
+    { "key": "staff_shortage", "en": "Too few staff on shift", "sw": "Wafanyakazi wachache zamu" },
+    { "key": "drug_stockouts", "en": "Drug / commodity stockouts", "sw": "Ukosefu wa dawa / bidhaa" },
+    { "key": "broken_equipment", "en": "Broken or missing equipment", "sw": "Vifaa vibovu au havipo" },
+    { "key": "paperwork", "en": "Too much paperwork / registers", "sw": "Makaratasi / rejista nyingi" },
+    { "key": "power_water", "en": "Power or water outages", "sw": "Kukatika kwa umeme au maji" },
+    { "key": "system_downtime", "en": "Computer / system downtime", "sw": "Mfumo wa kompyuta kukwama" },
+    { "key": "unclear_roles", "en": "Unclear roles or instructions", "sw": "Majukumu au maagizo yasiyo wazi" },
+    { "key": "poor_communication", "en": "Poor communication between departments", "sw": "Mawasiliano duni kati ya idara" },
+    { "key": "space", "en": "Not enough space / rooms", "sw": "Nafasi / vyumba havitoshi" },
+    { "key": "other", "en": "Other", "sw": "Nyingine" }
+  ],
+  "delayPoints": [
+    { "key": "registration", "en": "Registration / records", "sw": "Usajili / kumbukumbu" },
+    { "key": "triage", "en": "Triage", "sw": "Uchunguzi wa awali (triage)" },
+    { "key": "consultation", "en": "Waiting to see a clinician", "sw": "Kusubiri kumwona mhudumu wa kliniki" },
+    { "key": "laboratory", "en": "Laboratory", "sw": "Maabara" },
+    { "key": "pharmacy", "en": "Pharmacy", "sw": "Famasia" },
+    { "key": "billing", "en": "Billing / SHA payment", "sw": "Malipo / SHA" },
+    { "key": "radiology", "en": "X-ray / Imaging", "sw": "X-ray / Picha za mwili" },
+    { "key": "other", "en": "Other", "sw": "Nyingine" }
+  ],
+  "likertScale": [
+    { "key": 1, "en": "Strongly disagree", "sw": "Sikubaliani kabisa" },
+    { "key": 2, "en": "Disagree", "sw": "Sikubaliani" },
+    { "key": 3, "en": "Neutral", "sw": "Sina uhakika" },
+    { "key": 4, "en": "Agree", "sw": "Nakubali" },
+    { "key": 5, "en": "Strongly agree", "sw": "Nakubali kabisa" }
+  ],
+  "customerServiceItems": [
+    { "key": "cs_respect", "en": "Patients at my facility are treated with respect.", "sw": "Wagonjwa katika kituo changu wanatendewa kwa heshima." },
+    { "key": "cs_explain", "en": "We explain clearly to patients what will happen next.", "sw": "Tunawaeleza wagonjwa waziwazi kitakachofuata." }
+  ],
+  "teamworkItems": [
+    { "key": "tw_support", "en": "People in my team support each other.", "sw": "Watu katika timu yangu husaidiana." },
+    { "key": "tw_fair_lead", "en": "My supervisor treats all cadres fairly.", "sw": "Msimamizi wangu huwatendea wafanyakazi wote kwa haki." }
+  ],
+  "frequencyScale": [
+    { "key": 0, "en": "Never", "sw": "Kamwe" },
+    { "key": 1, "en": "Rarely", "sw": "Mara chache" },
+    { "key": 2, "en": "Sometimes", "sw": "Wakati mwingine" },
+    { "key": 3, "en": "Often", "sw": "Mara nyingi" }
+  ],
+  "safetyFrequencyItems": [
+    { "key": "sf_hand_hygiene", "en": "Hand hygiene is skipped because of workload or no supplies.", "sw": "Usafi wa mikono huachwa kwa sababu ya kazi nyingi au ukosefu wa vifaa." },
+    { "key": "sf_med_errors", "en": "Medication errors or near-misses happen.", "sw": "Makosa ya dawa au karibu-makosa hutokea." },
+    { "key": "sf_unsafe_waste", "en": "Sharps or medical waste are disposed of unsafely.", "sw": "Vitu vyenye ncha kali au taka za matibabu hutupwa kwa njia isiyo salama." }
+  ],
+  "safetyCultureItems": [
+    { "key": "sc_no_blame", "en": "If I report a mistake, I will not be punished.", "sw": "Nikiripoti kosa, sitaadhibiwa." },
+    { "key": "sc_action", "en": "When safety problems are reported, management acts on them.", "sw": "Matatizo ya usalama yakiripotiwa, uongozi huchukua hatua." }
+  ],
+  "reportsMade": [
+    { "key": "none", "value": 0, "en": "None", "sw": "Hakuna" },
+    { "key": "1to2", "value": 1, "en": "1–2", "sw": "1–2" },
+    { "key": "3to5", "value": 3, "en": "3–5", "sw": "3–5" },
+    { "key": "6plus", "value": 6, "en": "6 or more", "sw": "6 au zaidi" }
+  ],
+  "motivators": [
+    { "key": "cash_bonus", "en": "Cash bonus", "sw": "Bonasi ya pesa" },
+    { "key": "training", "en": "Training / CPD opportunities", "sw": "Mafunzo / fursa za CPD" },
+    { "key": "certificate", "en": "Public certificate / recognition", "sw": "Cheti / kutambuliwa hadharani" },
+    { "key": "equipment", "en": "New equipment for the facility", "sw": "Vifaa vipya kwa kituo" },
+    { "key": "staff_welfare", "en": "Staff welfare (meals, uniforms, rest room)", "sw": "Ustawi wa wafanyakazi (chakula, sare, chumba cha kupumzika)" },
+    { "key": "promotion", "en": "Consideration for promotion", "sw": "Kuzingatiwa kwa kupandishwa cheo" },
+    { "key": "time_off", "en": "Extra time off", "sw": "Muda wa ziada wa likizo" }
+  ],
+  "teamSplit": [
+    { "key": "all_team", "en": "100% team reward", "sw": "Zawadi ya timu 100%" },
+    { "key": "mostly_team", "en": "70% team / 30% individual", "sw": "70% timu / 30% mtu binafsi" },
+    { "key": "even", "en": "50% team / 50% individual", "sw": "50% timu / 50% mtu binafsi" },
+    { "key": "mostly_individual", "en": "30% team / 70% individual", "sw": "30% timu / 70% mtu binafsi" }
+  ],
+  "tierFairness": [
+    { "key": "peer_tiers", "en": "Compare facilities only with similar facilities (dispensary vs dispensary)", "sw": "Linganisha vituo na vituo vinavyofanana tu (zahanati na zahanati)" },
+    { "key": "single_league", "en": "One county-wide ranking for all facilities", "sw": "Orodha moja ya kaunti kwa vituo vyote" },
+    { "key": "unsure", "en": "Not sure", "sw": "Sina uhakika" }
+  ],
+  "metrics": [
+    { "key": "patient_feedback", "en": "Patient feedback ratings", "sw": "Maoni ya wagonjwa" },
+    { "key": "waiting_time", "en": "Waiting times", "sw": "Muda wa kusubiri" },
+    { "key": "cleanliness", "en": "Cleanliness & infection control", "sw": "Usafi na udhibiti wa maambukizi" },
+    { "key": "attendance", "en": "Staff attendance", "sw": "Mahudhurio ya wafanyakazi" },
+    { "key": "data_quality", "en": "Data / reporting quality", "sw": "Ubora wa takwimu / ripoti" },
+    { "key": "teamwork", "en": "Teamwork", "sw": "Ushirikiano" }
+  ],
+  "distrust": [
+    { "key": "favouritism", "en": "Favouritism / who-you-know", "sw": "Upendeleo / kujuana" },
+    { "key": "data_faking", "en": "Facilities faking data", "sw": "Vituo kughushi takwimu" },
+    { "key": "big_hospitals_win", "en": "Big hospitals always win", "sw": "Hospitali kubwa hushinda kila mara" },
+    { "key": "support_ignored", "en": "Support staff are ignored", "sw": "Wafanyakazi wasaidizi hupuuzwa" },
+    { "key": "not_paid", "en": "Rewards promised but never paid", "sw": "Zawadi huahidiwa lakini hazilipwi" },
+    { "key": "hq_delays", "en": "Penalised for HQ supply delays", "sw": "Kuadhibiwa kwa ucheleweshaji wa makao makuu" }
+  ],
+  "nomineeRoles": [
+    { "key": "doctor", "group": "clinical", "en": "Doctor", "sw": "Daktari" },
+    { "key": "clinical_officer", "group": "clinical", "en": "Clinical Officer", "sw": "Afisa wa Kliniki" },
+    { "key": "nurse", "group": "clinical", "en": "Nurse", "sw": "Muuguzi" },
+    { "key": "lab_pharm_rad", "group": "clinical", "en": "Lab / Pharmacy / Radiology", "sw": "Maabara / Famasia / Radiolojia" },
+    { "key": "records_admin", "group": "customer_support", "en": "Records / Admin", "sw": "Kumbukumbu / Utawala" },
+    { "key": "support_staff", "group": "customer_support", "en": "Support staff (cleaner, security, driver, cook, casual)", "sw": "Mfanyakazi msaidizi (msafishaji, mlinzi, dereva, mpishi, kibarua)" }
+  ],
+  "departments": [
+    { "key": "opd", "en": "Outpatient (OPD)", "sw": "Wagonjwa wa nje (OPD)" },
+    { "key": "mch", "en": "Mother & Child (MCH)", "sw": "Mama na Mtoto (MCH)" },
+    { "key": "lab", "en": "Laboratory", "sw": "Maabara" },
+    { "key": "pharmacy", "en": "Pharmacy", "sw": "Famasia" },
+    { "key": "casualty", "en": "Casualty / Emergency", "sw": "Dharura" },
+    { "key": "ccc", "en": "Comprehensive Care Clinic", "sw": "Kliniki ya Huduma Kamili" },
+    { "key": "dental", "en": "Dental", "sw": "Meno" },
+    { "key": "other", "en": "Other", "sw": "Nyingine" }
+  ],
+  "limits": {
+    "bottlenecksMax": 3,
+    "delayPointsMax": 2,
+    "motivatorsMax": 3,
+    "metricsMax": 3,
+    "distrustMax": 3,
+    "openTextMax": 200,
+    "patientCommentMax": 150
+  }
+}

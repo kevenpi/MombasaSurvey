@@ -1,0 +1,66 @@
+# Production overlay. Usage on the server:
+#   docker compose --env-file .env.production -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Caddy terminates HTTPS (automatic Let's Encrypt). Only ports 80/443 are exposed.
+services:
+  db:
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+    shm_size: 256mb
+
+  api:
+    ports: !reset []
+    environment:
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      IDENTITY_PEPPER: ${IDENTITY_PEPPER:?set IDENTITY_PEPPER}
+      CAPTCHA_SECRET: ${CAPTCHA_SECRET:?set CAPTCHA_SECRET}
+      CORS_ORIGINS: https://${DOMAIN:?set DOMAIN}
+      PUBLIC_APP_URL: https://${DOMAIN}
+      TRUST_PROXY: "2"
+    deploy:
+      resources:
+        limits: { memory: 512m }
+
+  web:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-chsirs}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-chsirs}
+      BACKUP_DIR: /backups
+      KEEP_DAILY: ${BACKUP_KEEP_DAILY:-14}
+      KEEP_WEEKLY: ${BACKUP_KEEP_WEEKLY:-8}
+      BACKUP_HOUR: ${BACKUP_HOUR:-2}
+      TZ: Africa/Nairobi
+    volumes:
+      - ./deploy/backup.sh:/usr/local/bin/backup.sh:ro
+      - ./backups:/backups
+    entrypoint: ["/bin/sh", "/usr/local/bin/backup.sh", "--loop"]
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,42 @@
+{
+  "_comment": "SCHMT monthly unannounced spot-check. 35 points max: 20 IPC items + 15 equipment/triage readiness items (1 point each). Only equipment/triage items can be excused by a verified Supply-Chain Fairness flag.",
+  "ipc": [
+    { "key": "ipc_hand_stations", "en": "Functional hand-washing stations with running water at all service points", "sw": "Vituo vya kunawa mikono vyenye maji yanayotiririka kila mahali pa huduma" },
+    { "key": "ipc_soap_sanitizer", "en": "Soap or alcohol hand-rub available at point of care", "sw": "Sabuni au dawa ya kusafisha mikono ipo mahali pa huduma" },
+    { "key": "ipc_hand_hygiene_observed", "en": "Hand hygiene observed before patient contact (3 of 3 observations)", "sw": "Usafi wa mikono umeonekana kabla ya kumgusa mgonjwa (mara 3 kati ya 3)" },
+    { "key": "ipc_gloves_ppe", "en": "Gloves and basic PPE available and used correctly", "sw": "Glavu na PPE za msingi zipo na zinatumika ipasavyo" },
+    { "key": "ipc_sharps_boxes", "en": "Sharps boxes present, not over ¾ full", "sw": "Masanduku ya vitu vyenye ncha kali yapo, hayajajaa zaidi ya ¾" },
+    { "key": "ipc_waste_segregation", "en": "Colour-coded waste segregation in place", "sw": "Utenganishaji wa taka kwa rangi unafanyika" },
+    { "key": "ipc_waste_storage", "en": "Secure waste holding area, no overflow", "sw": "Eneo salama la kuhifadhi taka, hakuna kufurika" },
+    { "key": "ipc_cleaning_schedule", "en": "Cleaning schedule displayed and signed for today", "sw": "Ratiba ya usafi imebandikwa na kusainiwa leo" },
+    { "key": "ipc_toilets_clean", "en": "Patient toilets clean and functional", "sw": "Vyoo vya wagonjwa ni safi na vinafanya kazi" },
+    { "key": "ipc_floors_surfaces", "en": "Floors and surfaces visibly clean", "sw": "Sakafu na nyuso ni safi kwa kuonekana" },
+    { "key": "ipc_sterilisation", "en": "Sterilisation/HLD records up to date", "sw": "Rekodi za usafishaji wa vifaa (sterilisation) ziko sawa" },
+    { "key": "ipc_linen", "en": "Clean and soiled linen separated", "sw": "Mashuka safi na machafu yametenganishwa" },
+    { "key": "ipc_isolation", "en": "Triage screening / isolation area for infectious cases", "sw": "Eneo la uchunguzi / kutenga wagonjwa wa magonjwa ya kuambukiza" },
+    { "key": "ipc_focal_person", "en": "IPC focal person designated and known by staff", "sw": "Mratibu wa IPC ameteuliwa na anajulikana na wafanyakazi" },
+    { "key": "ipc_pep", "en": "PEP protocol displayed and PEP accessible", "sw": "Mwongozo wa PEP umebandikwa na PEP inapatikana" },
+    { "key": "ipc_ventilation", "en": "Waiting areas adequately ventilated", "sw": "Maeneo ya kusubiri yana hewa ya kutosha" },
+    { "key": "ipc_injection_safety", "en": "Single-use syringes, no recapping observed", "sw": "Sindano za matumizi mara moja, hakuna kufunika tena" },
+    { "key": "ipc_staff_trained", "en": "At least one staff IPC-trained in last 12 months", "sw": "Angalau mfanyakazi mmoja amepata mafunzo ya IPC miezi 12 iliyopita" },
+    { "key": "ipc_water_storage", "en": "Clean, covered water storage", "sw": "Hifadhi ya maji iliyo safi na kufunikwa" },
+    { "key": "ipc_audit_done", "en": "Internal IPC audit done this month", "sw": "Ukaguzi wa ndani wa IPC umefanyika mwezi huu" }
+  ],
+  "equipment": [
+    { "key": "eq_bp_machine", "en": "Working BP machine", "sw": "Mashine ya kupima shinikizo la damu inayofanya kazi" },
+    { "key": "eq_thermometer", "en": "Working thermometer", "sw": "Kipimajoto kinachofanya kazi" },
+    { "key": "eq_weighing_scale", "en": "Adult and infant weighing scales", "sw": "Mizani ya watu wazima na watoto" },
+    { "key": "eq_pulse_oximeter", "en": "Pulse oximeter", "sw": "Kipimo cha oksijeni (pulse oximeter)" },
+    { "key": "eq_glucometer", "en": "Glucometer with strips", "sw": "Kipimo cha sukari na vipande vyake" },
+    { "key": "eq_oxygen", "en": "Oxygen available (cylinder/concentrator)", "sw": "Oksijeni inapatikana (silinda/konsentreta)" },
+    { "key": "eq_emergency_tray", "en": "Stocked emergency tray", "sw": "Trei ya dharura yenye vifaa kamili" },
+    { "key": "eq_vaccine_fridge", "en": "Vaccine fridge in range with temperature log", "sw": "Friji ya chanjo iko kwenye kiwango, na rekodi ya joto" },
+    { "key": "eq_tracer_drugs", "en": "Tracer essential medicines in stock", "sw": "Dawa muhimu za kufuatilia zipo" },
+    { "key": "eq_rdt_kits", "en": "Malaria/HIV rapid test kits in stock", "sw": "Vipimo vya haraka vya malaria/VVU vipo" },
+    { "key": "eq_delivery_kit", "en": "Delivery kit / maternity pack (where applicable)", "sw": "Kifaa cha kujifungua (inapohusika)" },
+    { "key": "eq_triage_area", "en": "Designated triage area in use", "sw": "Eneo maalum la triage linatumika" },
+    { "key": "eq_triage_protocol", "en": "Triage protocol (ETAT/Manchester) displayed", "sw": "Mwongozo wa triage umebandikwa" },
+    { "key": "eq_referral_comms", "en": "Working phone/airtime for referrals", "sw": "Simu / muda wa maongezi kwa rufaa unapatikana" },
+    { "key": "eq_power_backup", "en": "Power backup (solar/generator) functional", "sw": "Umeme wa akiba (sola/jenereta) unafanya kazi" }
+  ]
+}

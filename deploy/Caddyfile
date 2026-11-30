@@ -1,0 +1,19 @@
+# Automatic HTTPS (Let's Encrypt) + security headers for CHSIRS.
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Privacy: Caddy's default access log is OFF. Do not enable logging with client IPs.
+	reverse_proxy web:80
+}
