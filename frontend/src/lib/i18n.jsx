@@ -48,6 +48,7 @@ const STRINGS = {
     syncNow: 'Send now', syncing: 'Sending…', syncedAll: 'All saved submissions have been sent.',
     syncProblem: 'One saved submission could not be accepted: {msg}', dismiss: 'Dismiss',
     // patient
+    patientFacility: 'Which facility did you visit?',
     pTitle: 'Tell us about your visit today', pCourtesy: 'How kind and respectful were our staff?',
     pClarity: 'How clear were the instructions, and how fair was the waiting time?',
     pDept: 'Which departments did you visit?', pDeptHelp: 'Select all that apply.', pComment: 'Anything else? (optional)',
@@ -107,6 +108,7 @@ const STRINGS = {
     pendingSync: '{n} {item} zinasubiri kutumwa', item1: 'fomu', itemN: 'fomu',
     syncNow: 'Tuma sasa', syncing: 'Inatuma…', syncedAll: 'Fomu zote zilizohifadhiwa zimetumwa.',
     syncProblem: 'Fomu moja iliyohifadhiwa haikukubaliwa: {msg}', dismiss: 'Funga',
+    patientFacility: 'Ulitembelea kituo gani?',
     pTitle: 'Tueleze kuhusu ziara yako leo', pCourtesy: 'Wafanyakazi wetu walikuwa wapole na wenye heshima kiasi gani?',
     pClarity: 'Maelekezo yalikuwa wazi kiasi gani, na muda wa kusubiri ulikuwa wa haki?',
     pDept: 'Ulitembelea idara gani?', pDeptHelp: 'Chagua idara zote ulizotembelea.', pComment: 'Jambo lingine? (si lazima)',

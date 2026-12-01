@@ -17,6 +17,7 @@ services:
       CAPTCHA_SECRET: ${CAPTCHA_SECRET:?set CAPTCHA_SECRET}
       CORS_ORIGINS: https://${DOMAIN:?set DOMAIN}
       PUBLIC_APP_URL: https://${DOMAIN}
+      SMS_CALLBACK_TOKEN: ${SMS_CALLBACK_TOKEN:?set SMS_CALLBACK_TOKEN}
       TRUST_PROXY: "2"
     deploy:
       resources:

@@ -12,10 +12,9 @@ mkdir -p "$BACKUP_DIR/daily" "$BACKUP_DIR/weekly"
 run_backup() {
   stamp=$(date +%Y-%m-%d_%H%M)
   file="$BACKUP_DIR/daily/chsirs_$stamp.dump"
-  pg_dump --format=custom --compress=9 --no-owner --file="$file.partial"
-  mv "$file.partial" "$file"
-  # Verify the archive is readable before trusting it.
-  pg_restore --list "$file" > /dev/null
+  pg_dump --format=custom --compress=9 --no-owner --file="$file.partial" &&
+    pg_restore --list "$file.partial" > /dev/null &&
+    mv "$file.partial" "$file" || { rm -f "$file.partial"; return 1; }
   if [ "$(date +%u)" = "7" ]; then cp "$file" "$BACKUP_DIR/weekly/"; fi
   ls -1t "$BACKUP_DIR"/daily/*.dump 2>/dev/null | tail -n +$((KEEP_DAILY + 1)) | xargs -r rm -f
   ls -1t "$BACKUP_DIR"/weekly/*.dump 2>/dev/null | tail -n +$((KEEP_WEEKLY + 1)) | xargs -r rm -f

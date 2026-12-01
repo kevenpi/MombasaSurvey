@@ -25,6 +25,10 @@ function createApp() {
     ].join(' ')));
   }
 
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
   app.use('/api', require('./routes/public'));
   app.use('/api/auth', require('./routes/auth'));
   app.use('/api/staff', require('./routes/staff'));

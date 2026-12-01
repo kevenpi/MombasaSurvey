@@ -7,6 +7,9 @@ const { pool } = require('./pool');
 const MIGRATIONS_DIR = path.join(__dirname, '..', '..', 'migrations');
 
 async function migrate({ reset = false, log = console.log } = {}) {
+  if (reset && process.env.NODE_ENV === 'production') {
+    throw new Error('Production database reset and demo seeding are disabled.');
+  }
   const client = await pool.connect();
   try {
     if (reset) {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import FacilityPicker from '../components/FacilityPicker.jsx';
 import defs from '@shared/survey-definitions.json';
 import { useI18n } from '../lib/i18n.jsx';
 import { api, ApiError, loadFacilities } from '../lib/api.js';
@@ -27,11 +28,32 @@ function EmojiScale({ value, onChange, labelledBy }) {
 }
 
 export default function PatientFeedback() {
+  const [params, setParams] = useSearchParams();
+  const { t } = useI18n();
+  const raw = params.get('facility_id');
+  const [facilities, setFacilities] = useState(null);
+  useEffect(() => {
+    let live = true;
+    loadFacilities().then(list => { if (live) setFacilities(list); });
+    return () => { live = false; };
+  }, []);
+  if (!raw) {
+    return <section className="entry-panel mx-auto max-w-xl">
+      <h1 className="mb-4">{t('patientFacility')}</h1>
+      {facilities?.length ? <FacilityPicker facilities={facilities} value={null} onChange={f => setParams({ facility_id: String(f.id) })} />
+        : <p role="status">{facilities ? t('pUnknownFacility') : '…'}</p>}
+    </section>;
+  }
+  const id = Number(raw);
+  if (!/^[1-9]\d*$/.test(raw) || !Number.isSafeInteger(id) || (facilities?.length && !facilities.some(f => f.id === id))) {
+    return <p role="alert" className="entry-panel mx-auto max-w-xl">{t('pUnknownFacility')}</p>;
+  }
+  return <PatientSurvey key={id} facilityId={id} facility={facilities?.find(f => f.id === id)} />;
+}
+
+function PatientSurvey({ facilityId, facility }) {
   const { t, L, lang } = useI18n();
   const { refresh, syncNow } = useSync();
-  const [params] = useSearchParams();
-  const facilityId = Number(params.get('facility_id'));
-  const [facility, setFacility] = useState(null);
   const [screen, setScreen] = useState(0); // 0 courtesy, 1 clarity, 2 department+send, 3 thanks
   const [answers, setAnswers] = useState({ courtesyRating: 0, clarityRating: 0, departments: [], comment: '' });
   const [challenge, setChallenge] = useState(null);
@@ -40,6 +62,7 @@ export default function PatientFeedback() {
   const [sending, setSending] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const startedAt = useRef(Date.now());
+  const submissionId = useRef(null);
 
   const newChallenge = useCallback(() => {
     setCaptchaAnswer('');
@@ -47,7 +70,6 @@ export default function PatientFeedback() {
   }, []);
 
   useEffect(() => {
-    loadFacilities().then((list) => setFacility(list.find((f) => f.id === facilityId) || null));
     newChallenge();
   }, [facilityId, newChallenge]);
 
@@ -62,6 +84,7 @@ export default function PatientFeedback() {
     setScreen(0);
     setError(null);
     startedAt.current = Date.now();
+    submissionId.current = null;
     newChallenge();
   }
 
@@ -84,7 +107,9 @@ export default function PatientFeedback() {
     if (challenge && !captchaAnswer) { setError(t('pCaptcha', { item: challenge.target[lang] })); return; }
     setSending(true);
     setError(null);
+    submissionId.current ??= crypto.randomUUID();
     const payload = {
+      clientSubmissionId: submissionId.current,
       facilityId, courtesyRating: answers.courtesyRating, clarityRating: answers.clarityRating,
       department: answers.departments, comment: answers.comment.trim() || null, language: lang,
       website: honeypot, startedAt: startedAt.current,
@@ -108,9 +133,6 @@ export default function PatientFeedback() {
     } finally { setSending(false); }
   }
 
-  if (!facilityId) {
-    return <p className="mx-auto max-w-xl rounded-xl bg-gold-light p-5 text-lg font-bold text-gold-dark">{t('pUnknownFacility')}</p>;
-  }
 
   return (
     <section className="patient-panel mx-auto max-w-2xl">

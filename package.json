@@ -4,7 +4,7 @@
   "private": true,
   "description": "County Health Service Improvement & Rewards System – Mombasa County Department of Health",
   "scripts": {
-    "postinstall": "npm install --prefix backend --no-audit --no-fund && npm install --prefix frontend --no-audit --no-fund",
+    "postinstall": "npm ci --prefix backend --no-audit --no-fund && npm ci --prefix frontend --include=dev --no-audit --no-fund",
     "db:setup": "npm --prefix backend run db:reset",
     "db:migrate": "npm --prefix backend run db:migrate",
     "db:seed": "npm --prefix backend run db:seed",

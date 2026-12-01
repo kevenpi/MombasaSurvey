@@ -7,7 +7,7 @@ Goal: deploy CHSIRS to Vercel production, backed by the Supabase project `chsirs
 
 | Piece | State |
 |---|---|
-| Supabase `chsirs-prod` (id `oiztuwwcfymhhrxamiyk`, org Sugen, region eu-west-2, $0/mo) | Ready. Schema migrated, 49 facilities, admin `admin.health` created |
+| Supabase `chsirs-prod` (id `oiztuwwcfymhhrxamiyk`, org Sugen, region eu-west-2, $0/mo) | Checked 1 Dec 2026: migration 001 only, 49 sample facilities, zero eligible staff and no open cycle. Admin `admin.health` created |
 | Supabase public REST API | Locked: RLS on all 17 tables, 0 grants to `anon`/`authenticated` |
 | App DB role | `chsirs_app` (owns the tables). Password in `.env.vercel` → `DB_APP_PASSWORD` |
 | Vercel config | `vercel.json` + `api/index.js` written (no app code changed) |
@@ -18,6 +18,12 @@ Goal: deploy CHSIRS to Vercel production, backed by the Supabase project `chsirs
 
 All values are in `.env.vercel` (git-ignored, chmod 600). Do not paste them into chat or commit them.
 The values in `.env.vercel` are already used by Supabase. Don't regenerate them; in particular, `IDENTITY_PEPPER` must not change during a survey cycle.
+
+## Before accepting responses
+
+The application requires migrations 001–004. Before changing the hosted database, take a restorable backup. Run the ordinary migrator as `chsirs_app` through the session pooler and verify the four filenames in `schema_migrations`. The reset and seed commands are for disposable databases.
+
+Use the approved facility list, import the authorized staff roster, and open the intended survey cycle. Confirm London hosting approval and the production backup arrangement with the owner. Local walkthrough credentials belong to the local database.
 
 ## Steps
 

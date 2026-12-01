@@ -2,6 +2,6 @@
 **/dist
 **/dev-dist
 **/.env
-**/.env.production
+**/.env.*
 backups
 .git
