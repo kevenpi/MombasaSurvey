@@ -31,7 +31,7 @@ export async function _resetDbForTests() {
   dbPromise = null;
 }
 
-const uuid = () => (globalThis.crypto && globalThis.crypto.randomUUID
+export const uuid = () => (globalThis.crypto && globalThis.crypto.randomUUID
   ? globalThis.crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
     const r = (Math.random() * 16) | 0;
