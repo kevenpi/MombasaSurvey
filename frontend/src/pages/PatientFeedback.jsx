@@ -4,7 +4,7 @@ import FacilityPicker from '../components/FacilityPicker.jsx';
 import defs from '@shared/survey-definitions.json';
 import { useI18n } from '../lib/i18n.jsx';
 import { api, ApiError, loadFacilities } from '../lib/api.js';
-import { enqueue } from '../offline/queue.js';
+import { enqueue, uuid } from '../offline/queue.js';
 import { useSync } from '../offline/SyncProvider.jsx';
 
 const FACES = ['😠', '🙁', '😐', '🙂', '😄'];
@@ -107,7 +107,7 @@ function PatientSurvey({ facilityId, facility }) {
     if (challenge && !captchaAnswer) { setError(t('pCaptcha', { item: challenge.target[lang] })); return; }
     setSending(true);
     setError(null);
-    submissionId.current ??= crypto.randomUUID();
+    submissionId.current ??= uuid();
     const payload = {
       clientSubmissionId: submissionId.current,
       facilityId, courtesyRating: answers.courtesyRating, clarityRating: answers.clarityRating,
