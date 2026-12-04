@@ -21,7 +21,9 @@ export default function Login() {
     try {
       const { token, user } = await api('/auth/login', { method: 'POST', body: form });
       session.save(token, user);
-      navigate(params.get('next') || homeFor(user.role), { replace: true });
+      const next = params.get('next');
+      const internalPage = /^\/(admin|inspector)(\/[a-zA-Z0-9_-]+)*$/.test(next);
+      navigate(internalPage ? next : homeFor(user.role), { replace: true });
     } catch (err) {
       setError(err.message);
     } finally { setBusy(false); }

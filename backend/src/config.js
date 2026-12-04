@@ -34,7 +34,7 @@ const config = {
     twilioSid: process.env.TWILIO_ACCOUNT_SID || '',
     twilioToken: process.env.TWILIO_AUTH_TOKEN || '',
     twilioFrom: process.env.TWILIO_FROM || '',
-    callbackToken: process.env.SMS_CALLBACK_TOKEN || 'dev-callback-token',
+    callbackToken: required('SMS_CALLBACK_TOKEN', 'dev-callback-token'),
   },
 };
 

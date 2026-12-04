@@ -31,7 +31,7 @@ export async function _resetDbForTests() {
   dbPromise = null;
 }
 
-const uuid = () => (globalThis.crypto && globalThis.crypto.randomUUID
+export const uuid = () => (globalThis.crypto && globalThis.crypto.randomUUID
   ? globalThis.crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
     const r = (Math.random() * 16) | 0;
@@ -39,7 +39,7 @@ const uuid = () => (globalThis.crypto && globalThis.crypto.randomUUID
   }));
 
 export async function enqueue(type, payload, now = Date.now()) {
-  const item = { clientSubmissionId: uuid(), type, payload, queuedAt: now, attempts: 0, lastError: null };
+  const item = { clientSubmissionId: payload.clientSubmissionId || uuid(), type, payload, queuedAt: now, attempts: 0, lastError: null };
   const db = await getDb();
   await db.put('outbox', item);
   return item;

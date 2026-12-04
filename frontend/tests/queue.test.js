@@ -87,3 +87,12 @@ describe('offline queue', () => {
     expect(seen).toEqual([item.clientSubmissionId]);
   });
 });
+
+test('patient offline fallback keeps the submission ID from the online request', async () => {
+  const clientSubmissionId = '47c57c35-b60b-45df-9b44-74f9a7a06be6';
+  const payload = { clientSubmissionId, facilityId: 21 };
+  await enqueue('patient_feedback', payload);
+  await enqueue('patient_feedback', payload);
+  const items = await listQueue();
+  expect(items.map(item => item.clientSubmissionId)).toEqual([clientSubmissionId]);
+});

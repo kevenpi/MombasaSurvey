@@ -25,7 +25,7 @@ const batchSchema = z.object({
     type: z.enum(['staff_survey', 'patient_feedback']),
     clientSubmissionId: z.string().uuid(),
     queuedAt: z.number().optional(),
-    payload: z.record(z.any()),
+    payload: z.record(z.string(), z.any()),
   })).min(1).max(MAX_ITEMS),
 });
 

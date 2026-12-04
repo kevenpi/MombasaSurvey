@@ -64,3 +64,15 @@ test('batch size is bounded', async () => {
   expect((await request(app).post('/api/sync').send({ items })).status).toBe(400);
   expect((await request(app).post('/api/sync').send({ items: [] })).status).toBe(400);
 });
+
+test('concurrent retries of the same patient feedback save one response', async () => {
+  const item = patientItem(world.fac.A.id);
+  const submit = () => request(app).post('/api/sync').send({ items: [item] });
+  const responses = await Promise.all([submit(), submit()]);
+  for (const response of responses) {
+    expect(response.status).toBe(200);
+    expect(response.body.results[0].status).toBe('accepted');
+  }
+  const count = await query('SELECT count(*)::int AS n FROM patient_feedback');
+  expect(count.rows[0].n).toBe(1);
+});

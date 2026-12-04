@@ -5,7 +5,7 @@ export default function Home() {
   const { t } = useI18n();
   const entries = [
     { to: '/survey', title: t('staffCard'), detail: t('staffCardSub') },
-    { to: '/patient-feedback?facility_id=1', title: t('patientCard'), detail: t('patientCardSub') },
+    { to: '/patient-feedback', title: t('patientCard'), detail: t('patientCardSub') },
   ];
 
   return (

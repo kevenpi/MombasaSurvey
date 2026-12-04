@@ -1,0 +1,8 @@
+.env
+.env.*
+**/.env
+**/.env.*
+backups/
+**/node_modules/
+**/dist/
+**/dev-dist/
